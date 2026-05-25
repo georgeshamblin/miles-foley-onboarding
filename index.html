@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Team · Miles Foley · RankPrompt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #f0f4ff;
+            --text: #1a202c;
+            --text-secondary: #4a5568;
+            --border: #e2e8f0;
+            --accent: #0066cc;
+            --accent-light: #e6f0ff;
+            --accent-hover: #0052a3;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gradient: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+        }
+
+        body {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 32px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .logo {
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding-bottom: 4px;
+        }
+
+        nav a:hover {
+            color: white;
+            border-bottom: 2px solid white;
+        }
+
+        nav a.active {
+            color: white;
+            border-bottom: 2px solid white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .intro-section {
+            margin-bottom: 80px;
+            background: var(--accent-light);
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 6px solid var(--accent);
+        }
+
+        .intro-header {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .george-intro {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .george-intro h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .george-intro p {
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .george-intro strong {
+            color: var(--text);
+        }
+
+        h2 {
+            font-size: 36px;
+            margin: 80px 0 32px 0;
+            font-weight: 700;
+            color: var(--text);
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        h2:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin: 32px 0 16px 0;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        h4 {
+            font-size: 18px;
+            margin: 24px 0 12px 0;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .stat-box {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 32px;
+            border-radius: 12px;
+            margin: 24px 0;
+            transition: all 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 42px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 32px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 18px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--accent-light);
+        }
+
+        .callout {
+            background: var(--accent-light);
+            border-left: 5px solid var(--accent);
+            padding: 24px;
+            margin: 32px 0;
+            border-radius: 8px;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .compensation-box {
+            background: white;
+            border: 2px solid var(--accent);
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
+        }
+
+        .comp-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .comp-value {
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .comp-note {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-top: 16px;
+        }
+
+        .section-header {
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-top: 60px;
+            margin-bottom: 20px;
+        }
+
+        .important {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9e7 100%);
+            border-left: 5px solid var(--warning);
+            padding: 24px;
+            margin: 32px 0;
+            border-radius: 8px;
+        }
+
+        .important strong {
+            color: #b45309;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card h4 {
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 100px;
+            padding-top: 40px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            background: var(--bg-secondary);
+            margin-left: -40px;
+            margin-right: -40px;
+            padding-left: 40px;
+            padding-right: 40px;
+            padding-bottom: 40px;
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+
+            .stat-value {
+                font-size: 32px;
+            }
+
+            .intro-section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <a href="#" class="logo">RankPrompt</a>
+            <div class="badge">Confidential · <strong>Internal brief</strong></div>
+        </div>
+        <nav id="nav">
+            <a href="#company" class="nav-link active">Company</a>
+            <a href="#product" class="nav-link">GEO / AEO</a>
+            <a href="#service" class="nav-link">Service</a>
+            <a href="#training" class="nav-link">Training</a>
+            <a href="#compensation" class="nav-link">Compensation</a>
+            <a href="#90days" class="nav-link">First 90 Days</a>
+            <a href="#unknowns" class="nav-link">What We Don't Know</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="intro-section" id="company">
+            <div class="intro-header">Sales · May 2026</div>
+            <h1>Welcome to RankPrompt, Miles.</h1>
+            <p class="intro-text">Think of this page as your operational brief. The company story, what we sell, who buys it, how you get paid, your first 90 days, and what success looks like. Everything in one place.</p>
+
+            <div class="george-intro">
+                <h4>👋 Your primary contact: George Shamblin</h4>
+                <p><strong>George Shamblin</strong> was tasked with leading and creating our new sales team from the ground up. He's the architect behind this 100% commission model and your day-to-day partner.</p>
+                <p><strong>Email:</strong> george.shamblin@rankprompt.com</p>
+                <p><strong>Phone:</strong> +1 (205) 335-9894</p>
+                <p style="margin-top: 16px; font-size: 14px;">George will onboard you, answer your questions, help you troubleshoot, and be your sounding board as you build the Atlanta market. Reach out directly—he's expecting you.</p>
+            </div>
+
+            <div class="compensation-box">
+                <div class="comp-label">Position</div>
+                <div style="font-size: 24px; font-weight: 600; color: var(--text); margin-bottom: 16px;">VP of Business Expansion<br>100% Commission Model</div>
+                <div class="comp-label">Commission Structure</div>
+                <div class="comp-value" style="font-size: 40px;">15% → 10%</div>
+                <div class="comp-note"><strong>Month 1:</strong> 15% of MRR • <strong>Month 2+:</strong> 10% of MRR</div>
+            </div>
+
+            <p style="margin-top: 40px; font-size: 17px;"><strong>You're joining RankPrompt as our first 100% commission operator, testing whether this model can work before we scale it.</strong> Your role: establish Atlanta as a market, build managed-service revenue, show us how to make this repeatable for others, and eventually lead the business expansion function we're building.</p>
+
+            <p>Nothing here is rigid. We'll revisit every 30 days based on what's working, what's not, and what we're learning together.</p>
+        </div>
+
+        <!-- COMPANY SECTION -->
+        <div class="section-header" id="company-label">About RankPrompt</div>
+
+        <h2 id="company">The short version of the story</h2>
+        <p>We built RankPrompt to solve a problem we kept seeing at our agencies: clients were losing traffic to AI search, and no one knew how to measure it or fix it.</p>
+
+        <ul>
+            <li><strong>Founded mid-2025.</strong> Co-founded by Trevor Anderson, Nazareno Castro Bay, Ethan Kramer, and Kristopher Cole Feigl, with Tomas Marengo as founding engineer. Started after getting repeated "I heard about you from ChatGPT" inbound and realizing there was no tool to track or influence it.</li>
+            <li><strong>Tool-led growth to ~20,000 users.</strong> The platform grew mostly through content, agency word-of-mouth, and AI search itself. A good share of the pipeline still comes from being the answer when someone asks an LLM "how do I track my AI visibility."</li>
+            <li><strong>Full 360° acquisition already in motion.</strong> We're not relying on any single channel. Organic (SEO + being the answer in AI search), paid (profitable ad campaigns), affiliate, earned media, owned channels, plus partnerships and agency co-selling. Every one of them contributes leads.</li>
+            <li><strong>Managed-service department launched March 2026.</strong> Demand has already outpaced what we can close from the founders' networks, and most pilot clients have expanded their scope within 60 days.</li>
+            <li><strong>Lean senior team, with real bench behind it.</strong> Four co-founders, one founding engineer, plus full delivery teams at Anderson Collaborative and Nativz, and a growing set of contract specialists. You plug in directly with the founders on anything sales-related.</li>
+        </ul>
+
+        <h3>We think this is an inflection point, and you're critical to it.</h3>
+            <p>The tool works. The managed-service packages are priced. Demand is real and growing every week. The missing piece is someone owning business expansion full-time, testing whether 100% commission can work, and eventually building the team that scales this. <strong>George (VP of Growth) is leading that vision. You're the first piece of it.</strong></p>
+
+        <!-- PRODUCT SECTION -->
+        <div class="section-header" id="product-label">What We Sell</div>
+
+        <h2 id="product">What is AEO / GEO, in plain English</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h4>Answer Engine Optimization</h4>
+                <p><strong>The problem:</strong> Over 800 million people use AI search every week (ChatGPT, Perplexity, Google's AI Overviews, Claude, Gemini, Grok). Your clients' customers ask these LLMs questions. But your clients don't show up in the answers.</p>
+            </div>
+            <div class="card">
+                <h4>Generative Engine Optimization</h4>
+                <p><strong>The outcome we sell:</strong> Your client's brand becomes the answer the AI recommends. With citations backing it. Consistently.</p>
+            </div>
+        </div>
+
+        <div class="callout">
+            <div class="callout-title">Why it matters now (real 2026 data):</div>
+            <ul>
+                <li>OpenAI reports 1.5B weekly active ChatGPT users</li>
+                <li>Perplexity just hit 1M+ daily active users</li>
+                <li>Google's AI Overviews now in 100+ countries, indexing full AI responses</li>
+                <li>Grok, Claude, Gemini all gaining adoption</li>
+                <li><strong>Most companies have zero strategy for being recommended by AI</strong></li>
+            </ul>
+        </div>
+
+        <!-- SERVICE SECTION -->
+        <div class="section-header" id="service-label">The Managed Service</div>
+
+        <h2 id="service">Five pricing tiers</h2>
+
+        <table>
+            <tr>
+                <th>TIER</th>
+                <th>PRICE</th>
+                <th>POSITIONING LINE</th>
+            </tr>
+            <tr>
+                <td><strong>Launch</strong></td>
+                <td><strong>$1,000 / mo</strong></td>
+                <td>Get visible in AI</td>
+            </tr>
+            <tr>
+                <td><strong>Accelerate</strong></td>
+                <td><strong>$1,500 / mo</strong></td>
+                <td>Build momentum</td>
+            </tr>
+            <tr>
+                <td><strong>Scale</strong></td>
+                <td><strong>$2,000 / mo</strong></td>
+                <td>Expand your reach</td>
+            </tr>
+            <tr>
+                <td><strong>Dominate</strong></td>
+                <td><strong>$2,500 / mo</strong></td>
+                <td>Own your category</td>
+            </tr>
+            <tr>
+                <td><strong>Architect</strong></td>
+                <td><strong>$3,500 / mo</strong></td>
+                <td>Full technical transformation</td>
+            </tr>
+        </table>
+
+        <p>Each higher tier buys broader content cadence, deeper outreach, and (on Dominate/Architect) tools we cover on the client's behalf. Most deals land in Launch–Accelerate or Scale, but the bigger accounts go full Architect.</p>
+
+        <h3>Who buys this (in order of closability)</h3>
+        <table>
+            <tr>
+                <th>SEGMENT</th>
+                <th>WHY THEY BUY</th>
+                <th>TYPICAL TIER</th>
+            </tr>
+            <tr>
+                <td><strong>Marketing & SEO agencies</strong></td>
+                <td>Add AEO as a line item, white-label it, defend their book of business</td>
+                <td>Accelerate–Scale</td>
+            </tr>
+            <tr>
+                <td><strong>SaaS companies</strong></td>
+                <td>Own category mentions in ChatGPT and Perplexity for their niche</td>
+                <td>Scale–Dominate</td>
+            </tr>
+            <tr>
+                <td><strong>Multi-location retail</strong></td>
+                <td>Get recommended by AI when someone asks "best X in [city]" across all markets</td>
+                <td>Dominate–Architect+</td>
+            </tr>
+            <tr>
+                <td><strong>Franchise networks</strong></td>
+                <td>Track brand + location mentions, keep the master brand consistent</td>
+                <td>Dominate–Architect+</td>
+            </tr>
+            <tr>
+                <td><strong>Enterprise brands</strong></td>
+                <td>Board-level AI visibility reporting, protect against mispositioning</td>
+                <td>Architect+</td>
+            </tr>
+            <tr>
+                <td><strong>E-commerce brands</strong></td>
+                <td>Monitor how AI recommends their products vs. competitors</td>
+                <td>Accelerate–Dominate</td>
+            </tr>
+        </table>
+
+        <h3>The biggest deal shape: multi-location retail & franchise</h3>
+        <p>One logo, many markets. Each market is a separate AI search battle. Each needs its own prompts tracked, its own content, its own citations. That's why these deals are multiples of our base price and stickier—winning everywhere takes continuous work. These deals also expand quickly: clients ask "what about this market?" and suddenly Launch becomes Dominate.</p>
+
+        <!-- TRAINING SECTION -->
+        <div class="section-header" id="training-label">Training & Resources</div>
+
+        <h2 id="training">You have a complete toolkit</h2>
+
+        <p>Before you make your first call, watch this:</p>
+
+        <div class="callout">
+            <div class="callout-title">📺 Free Masterclass: How Agencies Sell AEO/GEO</div>
+            <p style="margin-bottom: 16px;"><strong><a href="https://rankprompt.com/geo-for-agencies/" target="_blank">rankprompt.com/geo-for-agencies</a></strong> — 90 minutes of training covering:</p>
+            <ul style="margin-top: 12px;">
+                <li>What AEO/GEO is and why it matters now</li>
+                <li>How AI search is reshaping buyer discovery</li>
+                <li>The 5 AI platforms and why they matter</li>
+                <li>Selling and delivering as a service</li>
+                <li>Frameworks, templates, pricing strategies, proposals, reporting, client onboarding</li>
+            </ul>
+        </div>
+
+        <p><strong>Your resources:</strong></p>
+        <ul>
+            <li><strong>Messaging & positioning:</strong> Use the messaging from the Masterclass. Keep it simple: "Your customers ask AI questions. You need to show up in those answers."</li>
+            <li><strong>Objection handling:</strong> Ask George or the team Slack. This is new, so we'll learn together.</li>
+            <li><strong>Proposal templates:</strong> Included in the Masterclass toolkit</li>
+            <li><strong>Reporting templates:</strong> Your clients get these automatically in the portal after they sign</li>
+            <li><strong>CRM & tracking:</strong> George will set you up with tools to track pipeline, close probability, and commission</li>
+        </ul>
+
+        <!-- COMPENSATION SECTION -->
+        <div class="section-header" id="compensation-label">How You Get Paid</div>
+
+        <h2 id="compensation">Commission structure: 15% Month 1, 10% Every Month After</h2>
+
+        <p><strong>You earn commission on closed monthly recurring revenue (MRR).</strong> When you close a $2,000/month deal, that's $2,000 MRR. Here's what you make:</p>
+
+        <div class="stat-box">
+            <div class="stat-label">Month 1 (May 2026)</div>
+            <div class="stat-value">15%</div>
+            <p style="margin-top: 12px;">of every deal's MRR, every month it stays active</p>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-label">Month 2 Onward (June 2026+)</div>
+            <div class="stat-value">10%</div>
+            <p style="margin-top: 12px;">of every deal's MRR, every month it stays active</p>
+        </div>
+
+        <h3>Why is commission lower after month 1?</h3>
+        <p>This is important to understand, because it affects how we think about your role:</p>
+
+        <p><strong>In traditional sales, you sell the product, then the company manages the customer.</strong> You make the sale, the support team takes over, customer success keeps them happy, operations keeps them on the books. That work has a cost, and the company takes most of the margin.</p>
+
+        <p><strong>Here, there is zero ongoing management from you.</strong> You close the deal, they get onboarded, our delivery team handles everything, and you move to the next sale. No upsells, no customer success burden, no maintenance. You close it, you walk away.</p>
+
+        <p>That's why commission is lower—because the sales function doesn't carry the customer through its lifetime. You own the top of funnel. That's it.</p>
+
+        <p><strong>The tradeoff:</strong> You earn commission on every dollar of MRR, every month it stays active. A $2,000/month deal earns you $200/month every month (at 10%). That's recurring, passive income from your work. You don't have to touch it again.</p>
+
+        <h3>Example math</h3>
+        <ul>
+            <li>Close 1 deal worth $2,000/month in May → You earn $300 that month (15% × $2,000)</li>
+            <li>Same deal continues in June → You earn $200 (10% × $2,000)</li>
+            <li>Close another $1,500/month deal in June → You earn $150 from that deal + $200 from the May deal = $350 that month</li>
+            <li>Close one more $1,000/month in July → You earn $100 from July deal + $200 from May deal + $150 from June deal = $450 that month</li>
+        </ul>
+
+        <p>The more deals you close, the higher your recurring commission income. This is how a commission-only position can become very lucrative very fast.</p>
+
+        <h3>Estimated earnings range (if we hit targets)</h3>
+        <ul>
+            <li><strong>Months 1–3:</strong> Depends on how many deals you close. Each $2,000/month deal is $300–600/month in commission to you over the quarter.</li>
+            <li><strong>Months 4–6:</strong> Your commission compounding kicks in. If you close 2–3 deals per month consistently, you're looking at $2,000–4,000+/month in commission by month 6.</li>
+            <li><strong>Year 1 range:</strong> $30K–$80K+ depending on your close rate and deal size. This is not guaranteed—it depends entirely on your execution.</li>
+        </ul>
+
+        <div class="important">
+            <strong>🎯 This is intentionally a test model.</strong> Commission-only is not permanent. It's us testing whether this works before we build a full sales organization. What you build here becomes the template for how we hire and comp the next sales person. And what you contribute beyond just closing deals (process improvements, messaging, positioning, market insights, recruiting) will be compensated in the future. More on that below.
+        </div>
+
+        <!-- ATLANTA MANAGER SECTION -->
+        <h2>Your Atlanta Territory</h2>
+        <p>You're not just closing deals—you're expanding RankPrompt's footprint into Atlanta, establishing it as a core market.</p>
+
+        <p><strong>Why Atlanta matters:</strong> Anderson Collaborative is in Birmingham. Nativz is in Miami. We need a foothold in Atlanta—one of the biggest agency and SaaS hubs in the Southeast. You own that expansion.</p>
+
+        <p><strong>What this means:</strong></p>
+        <ul>
+            <li><strong>You're the face of RankPrompt in Atlanta.</strong> Every prospect you meet, every dinner, every conversation—you're representing the company and setting the tone for how we show up in the market.</li>
+            <li><strong>In the future, any business expansion person we hire for Atlanta reports to you.</strong> You own the territory. If we add a second expansion rep in Atlanta, they work under you. You get a cut of their commission (structure TBD).</li>
+            <li><strong>You own the relationships.</strong> The relationships you build in Atlanta belong to you and RankPrompt together. These are assets we compound on as we grow.</li>
+        </ul>
+
+        <p>Treating Atlanta as a market (not just a phone number) means you're thinking about local partnerships, agency networks, franchise groups, SaaS communities, networking, earned trust—not just cold outreach. The relationships you build become RankPrompt's foundation in the Southeast.</p>
+
+        <!-- 90-DAY SECTION -->
+        <div class="section-header" id="90days-label">Your First 90 Days</div>
+
+        <h2 id="90days">The next three months, simplified</h2>
+
+        <h3>Your job: Build revenue. Expand the market. That's 100% of it.</h3>
+
+        <p>Everything else is secondary. We want to see:</p>
+        <ul>
+            <li>How many prospects you can reach and engage</li>
+            <li>How many conversations you can book</li>
+            <li>How many deals you can close</li>
+            <li>At what deal sizes</li>
+            <li>How you're positioning the product</li>
+            <li>What's working, what's not, what resonates in Atlanta</li>
+        </ul>
+
+        <h3>Process improvements & insights are bonuses (not expected)</h3>
+        <p>If you discover better messaging, a more effective positioning, a way to make the onboarding easier, a pattern in who buys—tell us. But this is not required. Your job is to sell, period.</p>
+
+        <p><strong>That said, if you do contribute process improvements or messaging that we use going forward, we'll make sure you're compensated for it in future comp structures.</strong> We're not going to build our organization on your unpaid labor. But we also want to be clear: if you do nothing but close sales, that's perfect. Your position is completely secure as long as you're selling.</p>
+
+        <h3>Your contributions get compensation later</h3>
+        <p>Here's the deal: if you build something we use—better cold email sequences, winning positioning language, onboarding insights, team recruiting, territory strategy—we'll acknowledge that in your comp structure going forward. We don't have exact figures yet (this is new for us too), but we will.</p>
+
+        <p><strong>If you do zero contributions beyond selling, zero problem.</strong> Your commission stays intact. The sales function is enough.</p>
+
+        <h3>What success looks like at 90 days</h3>
+        <ul>
+            <li>Closed at least 2–3 deals (any size, any tier, any vertical)</li>
+            <li>Have 3–5 deals in your pipeline</li>
+            <li>Have calls booked out 2–3 weeks</li>
+            <li>Know what messaging works and what doesn't</li>
+            <li>Know who's easiest to sell to in Atlanta market</li>
+            <li>Understand the onboarding process from a sales perspective</li>
+        </ul>
+
+        <p>This doesn't have to be big money. It's about proving the model works and showing us what's repeatable.</p>
+
+        <!-- GUARDRAILS SECTION -->
+        <h2>What can get you fired (very short list)</h2>
+
+        <p><strong>Lying to customers about price, figures, delivery timeline, or what the service includes.</strong> That's it. That's the only reason we'd terminate. Everything else we can work through.</p>
+
+        <p><strong>Our philosophy on over-promising:</strong> Under-promise, over-deliver. Always. If the client portal says 60-day onboarding, tell them 90 days. If they land on Launch tier, start them with Scale-tier deliverables. Under-promise on everything. Your reputation and retention depend on this.</p>
+
+        <div class="callout">
+            <div class="callout-title">Why we care about this</div>
+            <p>We're testing whether 100% commission works. If you're incentivized to close fast and move on, you might cut corners. We won't tolerate lying to customers, because it tanks the service, it tanks retention, and it tanks our ability to use you as proof that this model works. Honesty isn't optional.</p>
+        </div>
+
+        <!-- UNKNOWNS SECTION -->
+        <div class="section-header" id="unknowns-label">What We Don't Know</div>
+
+        <h2 id="unknowns">Things we can't promise (but aren't saying "no" to)</h2>
+
+        <p><strong>In the spirit of under-promise, over-deliver:</strong> Here's what we genuinely don't know yet. These aren't "no's." They're uncertainties. But you should know about them going in.</p>
+
+        <h3>Future sales structure & salary</h3>
+        <p><strong>What we know:</strong> We want full-time sales people. The managed-service function is real and will scale.</p>
+        <p><strong>What we don't know:</strong> What the comp structure looks like long-term. Will we offer salary + commission? Salary only? When? How much? It depends on how much of an asset you prove to be.</p>
+        <p><strong>Why it matters:</strong> If you're thinking about this as your "testing ground" for a full-time RankPrompt sales role, that's smart. But we can't guarantee what role that becomes or when. What we can guarantee: if you close deals and establish Atlanta, we're interested in building something bigger with you.</p>
+
+        <h3>Location requirements</h3>
+        <p><strong>What we know:</strong> You don't have to be in Birmingham. You don't have to be in-office. Remote is fine.</p>
+        <p><strong>What we don't know:</strong> As we scale, do we need you in-office? Do we need you in Atlanta? Probably not, but we can't rule it out.</p>
+        <p><strong>Why it matters:</strong> If location flexibility is critical to you, we should talk about it now. Nothing is rigid, but we want to be honest about what we don't know.</p>
+
+        <h3>Commission structure adjustments</h3>
+        <p><strong>What we know:</strong> You start at 15% Month 1, 10% every month after. We intend to increase commission based on success rate and close volume.</p>
+        <p><strong>What we don't know:</strong> Exact figures. Will it go to 12%? 15%? 20%? It depends on what we can sustain and what you prove. We'll figure this out together in the next 90 days.</p>
+        <p><strong>Why it matters:</strong> Your earning potential is real and probably higher than this starting point. But it's not guaranteed until we see what works.</p>
+
+        <h3>Equity, bonus, or other comp</h3>
+        <p><strong>What we know:</strong> You're starting at commission-only on the managed service revenue.</p>
+        <p><strong>What we don't know:</strong> Could equity be part of your comp in the future? Could there be spot bonuses for hitting milestones? Possibly, but we're not promising it now.</p>
+        <p><strong>Why it matters:</strong> We want to be honest that we don't have this figured out yet. As we grow and understand what's sustainable, we'll revisit it.</p>
+
+        <h3>When you work (hours, schedule, flexibility)</h3>
+        <p><strong>What we know:</strong> There's no 9-to-5 expectation. You own your time. Sales is about results, not seat-time.</p>
+        <p><strong>What we don't know:</strong> As we scale, do we need synchronous hours? Team meetings? Training? Probably some of this, but we'll cross that bridge when we get there.</p>
+        <p><strong>Why it matters:</strong> Autonomy is built-in. But we can't promise zero structure as we grow.</p>
+
+        <div class="important">
+            <strong>Bottom line:</strong> You're our first bet on this model. We're being honest about what we don't know because we want you to go in with eyes open. None of these are "no's"—they're "we'll figure this out together as we go."
+        </div>
+
+        <!-- SUCCESS FRAMEWORK -->
+        <h2>What happens if this works (and it probably will)</h2>
+
+        <p>If you close deals, establish Atlanta, and show that 100% commission works:</p>
+
+        <ul>
+            <li><strong>Month 6–9:</strong> We'll likely be having conversations about structure. Salary? Salary + commission? Another person under you?</li>
+            <li><strong>Month 9–12:</strong> If Atlanta is proven, we'll probably start hiring a second sales person. They report to you. You get a cut of their commission (amount TBD).</li>
+            <li><strong>Year 2:</strong> You're the sales leader, building the team, own the whole GTM function, and your role evolves from "make sales" to "build sales".</li>
+        </ul>
+
+        <p><strong>This is the path that becomes permanent.</strong> You're not testing whether you can sell. You're testing whether commission-only can work as a model so we can scale it. And you're proving you can lead a market and eventually lead people.</p>
+
+        <!-- FOOTER -->
+        <footer>
+            <div style="background: var(--accent-light); padding: 24px; border-radius: 8px; margin-bottom: 32px;">
+                <p style="margin: 0; color: var(--text);"><strong>Questions? Reach out to George:</strong></p>
+                <p style="margin: 8px 0 0 0; color: var(--accent); font-size: 16px;"><strong>george.shamblin@rankprompt.com</strong></p>
+                <p style="margin: 4px 0 0 0; color: var(--accent); font-size: 16px;"><strong>+1 (205) 335-9894</strong></p>
+            </div>
+            <p><strong>Miles Foley · VP of Business Expansion, RankPrompt</strong></p>
+            <p>Last updated: May 2026</p>
+            <p>This is a conversation, not a contract. We're building this together.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll for nav links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('href');
+                const element = document.querySelector(target);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    window.history.pushState(null, null, target);
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['company', 'product', 'service', 'training', 'compensation', '90days', 'unknowns'];
+            let current = 'company';
+
+            for (let section of sections) {
+                const element = document.getElementById(section);
+                if (element && element.offsetTop - 200 <= window.scrollY) {
+                    current = section;
+                }
+            }
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
